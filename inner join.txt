@@ -1,0 +1,16 @@
+/*select Clientes.ID_Cliente,Nome_cliente,Data_Venda
+from Clientes inner join Vendas on Vendas.ID_Cliente=Clientes.ID_Cliente*/
+
+/*select count(*) as Total,Primeiro_Nome,Sobrenome #utilizando count para contar total de vendas com base na quantidade de vezes que o nome do funcionario aparece
+from Vendas inner join Funcionarios on Vendas.ID_Funcionario=Funcionarios.ID_Funcionario
+group by Primeiro_Nome,Sobrenome*/
+
+/*select Nome_Produto, sum(Itens_Venda.Quantidade) as Total #Contando a quantidade de itens por venda utilizando o sum
+from Itens_Venda inner join Produtos on Itens_Venda.ID_Produto=Produtos.ID_Produto
+group by Nome_Produto*/
+
+/*select Nome_Produto,Nome_Categoria
+from Produtos inner join Categorias on Produtos.ID_Categoria=Categorias.ID_Categoria*/
+
+/*select Nome_cliente,Primeiro_Nome,Sobrenome,Data_Venda
+from Clientes inner join Funcionarios inner join Vendas on Clientes.ID_Cliente=Vendas.ID_Cliente=Funcionarios.ID_Funcionario*/

@@ -1,0 +1,24 @@
+ATIVIDADE 13
+
+ATIVIDADE 1
+/*select(select concat(primeiro_nome, ' ', ultimo_nome) from cliente where cliente.cliente_id = aluguel.cliente_id) as nome,
+data_de_aluguel, data_de_devolucao, datediff(data_de_devolucao, data_de_aluguel) as tempo_decorrido from aluguel;*/
+
+ATIVIDADE 2
+/*select * from cliente where primeiro_nome = 'MARY' and ultimo_nome = 'SMITH';*/
+/*select * from endereco where endereco_id in (select endereco_id from cliente where endereco_id = '5');*/
+
+ATIVIDADE 3
+/*select concat(primeiro_nome, ' ', ultimo_nome) as nome from cliente where cliente_id not in (select cliente_id from aluguel);*/
+
+ATIVIDADE 4
+/* SELECT titulo
+FROM filme
+WHERE filme_id NOT IN (
+    SELECT filme_id
+    FROM inventario
+    WHERE inventario_id IN (
+        SELECT inventario_id
+        FROM aluguel
+    )
+);*/

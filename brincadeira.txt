@@ -1,0 +1,96 @@
+/*select aluguel.*,inventario.*,cliente.*
+from aluguel
+inner join inventario on aluguel.inventario_id = inventario.inventario_id
+inner join cliente on cliente.cliente_id = aluguel.cliente_id
+inner join filme on inventario.filme_id = filme.filme_id
+where data_de_aluguel between '2026-11-16 02:00:00' and '2026-11-16 05:00:00';*/
+
+/*select * from cliente inner join endereco on endereco.endereco_id = cliente.endereco_id
+where cliente_id = 526*/
+
+/*select * from endereco inner join cliente on cliente.endereco_id = endereco.endereco_id
+where endereco.endereco_id = 532*/
+
+-- Pista 1: O Alarme da Madrugada
+
+SELECT
+    a.aluguel_id,
+    f.titulo,
+    CONCAT(
+        UPPER(LEFT(c.primeiro_nome, 1)), LOWER(SUBSTR(c.primeiro_nome, 2)),
+        ' ',
+        UPPER(LEFT(c.ultimo_nome, 1)), LOWER(SUBSTR(c.ultimo_nome, 2))
+    ) AS nome_cliente,
+    DATE_FORMAT(a.data_de_aluguel, '%H:%i') AS horario
+FROM aluguel a
+INNER JOIN inventario i ON a.inventario_id = i.inventario_id
+INNER JOIN filme f ON i.filme_id = f.filme_id
+INNER JOIN cliente c ON a.cliente_id = c.cliente_id
+WHERE a.data_de_aluguel >= '2026-11-16 02:00:00'
+  AND a.data_de_aluguel <= '2026-11-16 05:00:00';
+ 
+-- Pista 2: A Mensagem Oculta
+
+SELECT SUBSTR(e.endereco, LOCATE('Pista: ', e.endereco) + 7) AS mensagem
+FROM endereco e
+WHERE e.endereco_id = (
+    SELECT c.endereco_id FROM cliente c
+    WHERE c.primeiro_nome = 'KARL' AND c.ultimo_nome = 'SEAL'
+);
+
+-- Pista 3: Cercando os Suspeitos
+
+SELECT c.cliente_id,
+       CONCAT(c.primeiro_nome, ' ', c.ultimo_nome) AS nome_completo,
+       c.email
+FROM cliente c
+INNER JOIN endereco e ON c.endereco_id = e.endereco_id
+WHERE e.cidade_id = (
+    SELECT e2.cidade_id
+    FROM cliente c2
+    INNER JOIN endereco e2 ON c2.endereco_id = e2.endereco_id
+    WHERE c2.primeiro_nome = 'TERRY' AND c2.ultimo_nome = 'CARLSON'
+)
+AND NOT (c.primeiro_nome = 'KARL' AND c.ultimo_nome = 'SEAL');
+
+-- Pista 4: O Perfil Financeiro do Criminoso
+
+SELECT c.cliente_id,
+       CONCAT(c.primeiro_nome, ' ', c.ultimo_nome) AS nome_completo,
+       SUM(p.valor) AS total_gasto
+FROM cliente c
+INNER JOIN pagamento p ON c.cliente_id = p.cliente_id
+INNER JOIN endereco e ON c.endereco_id = e.endereco_id
+WHERE e.cidade_id = (
+    SELECT e2.cidade_id
+    FROM cliente c2
+    INNER JOIN endereco e2 ON c2.endereco_id = e2.endereco_id
+    WHERE c2.primeiro_nome = 'TERRY' AND c2.ultimo_nome = 'CARLSON'
+)
+AND NOT (c.primeiro_nome = 'KARL' AND c.ultimo_nome = 'SEAL')
+GROUP BY c.cliente_id, c.primeiro_nome, c.ultimo_nome
+ORDER BY total_gasto DESC;
+
+-- Pista 5: Operação Limpeza
+
+-- 1. Corrigir o endereço do Karl
+UPDATE endereco
+SET endereco = SUBSTR(endereco, 1, LOCATE(' | Pista:', endereco) - 1)
+WHERE endereco_id = (
+    SELECT endereco_id FROM (
+        SELECT c.endereco_id
+        FROM cliente c
+        WHERE c.primeiro_nome = 'KARL' AND c.ultimo_nome = 'SEAL'
+    ) AS t
+)
+AND LOCATE(' | Pista:', endereco) > 0;
+
+-- 2. Bloquear a culpada (Terry Carlson)
+UPDATE cliente
+SET ativo = 0
+WHERE cliente_id = 253;
+
+-- 3. Anular o aluguel fraudulento
+DELETE FROM aluguel
+WHERE aluguel_id = 16050
+  AND data_de_aluguel = '2026-11-16 03:42:00';

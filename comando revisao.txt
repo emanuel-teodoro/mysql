@@ -1,0 +1,30 @@
+creat table Clientes(
+id_cliente int primary key auto_increment
+nome varchar(255)
+nome_contato varchar(255)
+endereco varchar(255)
+cidade varchar(255)
+CEP varchar(255)
+pais varchar(255)
+ID_endereco int
+foreing key (ID_endereco) references Enderecos(ID_endereco)
+)
+
+alter table Produto add column Data_Cadastro datetime
+
+insert into Produto(ID_Produto,Nome_Produto,Data_Cadastro)
+values (1, 'teste', '2022-08-22')
+
+update produto
+set valor = 24,99
+where ID_produto = 15
+
+delete from Cliente
+where ID_Cliente = 30
+
+select Nome_Produto, valor, Nome_Categoria
+from Produto,Categorias
+where Produto.ID_Categoria = Categoria.ID_Categoria and (Nome_Categoria like '%Condiments%' or Nome_Categoria like '%Seafood%')
+
+select Nome_cliente, Data_Venda
+from Clientes inner join Vendas on Clientes.ID_Cliente=Vendas.ID_Cliente

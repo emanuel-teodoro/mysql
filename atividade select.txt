@@ -1,0 +1,61 @@
+#select * from Clientes
+
+/*select Nome_cliente
+from Clientes
+order by Nome_cliente asc;*/
+
+/*select Nome_cliente, Cidade
+from Clientes
+where Pais like '%k';*/
+
+#select distinct Pais from Clientes;
+
+#select * from Fornecedores
+
+/*select Nome_Fornecedor
+from Fornecedores
+where Cidade like '%n';*/
+
+/*select Nome_Fornecedor, Pais
+from Fornecedores
+where Pais like '%k'
+order by Nome_Fornecedor, Pais;*/
+
+/*select Nome_Contato
+from Fornecedores
+where Nome_Contato like '%ter%';*/
+
+/*select Nome_Produto
+from Produtos
+order by Nome_Produto asc;*/
+
+/*select Nome_Produto, Valor
+from Produtos
+where Valor > 50;*/
+
+/*select Nome_Produto, Valor
+from Produtos
+where Valor > 20 and Valor < 30;*/
+
+/*select Unidade
+from Produtos
+where Unidade like '%kg';*/
+
+/*select ID_Venda
+from Vendas
+where ID_Venda > 10253 and ID_Venda < 10256;*/
+
+/*select Data_Venda
+from Vendas
+where Data_Venda like '1996/07/19';*/
+
+/*select Primeiro_Nome, Sobrenome
+from Funcionarios
+order by Primeiro_Nome asc, Sobrenome asc;*/
+
+/*insert into Funcionarios (foto)
+value(NULL);*/
+
+/*select Foto
+from Funcionarios
+where Foto is null*/

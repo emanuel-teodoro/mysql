@@ -1,0 +1,33 @@
+/*insert into editora(editora,cnpj,endereco)
+values ('Editora Horizonte', '00000000000101', 'Rua das Acácias, 125, Curitiba - PR'),
+('Editora Nova Página', '00000000000102', 'Avenida Brasil, 842, São Paulo - SP'),
+('Editora Saber & Cultura', '00000000000103', 'Rua das Flores, 310, Londrina - PR'),
+('Editora Letras do Sul', '00000000000104', 'Avenida Paraná, 567, Porto Alegre - RS'),
+('Editora Caminhos', '00000000000105', 'Rua do Comércio, 221, Belo Horizonte - MG'),
+('Editora Ponto & Vírgula', '00000000000106', 'Rua XV de Novembro, 934, Florianópolis - SC'),
+('Editora Conhecimento', '00000000000107', 'Avenida Central, 456, Brasília - DF'),
+('Editora Novo Mundo', '00000000000108', 'Rua da Liberdade, 178, São Paulo - SP'),
+('Editora Aurora', '00000000000109', 'Rua Tiradentes, 623, Maringá - PR');*/
+
+#select * from editora
+
+#select * from livro
+
+/*insert into livro(titulo,ano_publicacao,idioma,paginal,id_editora,edicao)
+values ('Caminhos do Amanhã', '2020-08-22', 'portugues', 286, 2, 2),
+('Além das Montanhas', '2017-03-11', 'espanhol', 412, 3, 1),
+('O Segredo da Floresta', '2019-10-07', 'portugues', 358, 4, 1),
+('Memórias de um Viajante', '2015-06-19', 'portugues', 275, 5, 3),
+('A Cidade Invisível', '2021-02-25', 'portugues', 390, 6, 1),
+('Entre Dois Mundos', '2016-11-13', 'ingles', 448, 7, 2),
+('As Estrelas de Outono', '2022-09-04', 'portugues', 218, 8, 1),
+('O Código Perdido', '2018-04-28', 'portugues', 376, 9, 2),
+('Jardins da Lua', '2014-07-16', 'frances', 294, 10, 1);*/
+
+#select * from livro
+
+#select titulo from livro where id_editora = 3;
+
+/*select livro.titulo,editora.editora 
+from livro, editora
+where livro.id_editora = editora.id_editora and livro.id_editora = 10;*/

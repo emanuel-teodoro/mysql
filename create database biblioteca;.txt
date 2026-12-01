@@ -1,0 +1,118 @@
+/*create database biblioteca;
+
+use biblioteca;
+
+create table genero(
+id_genero int primary key auto_increment,
+genero varchar(255)
+);
+
+create table livro(
+id_livro int primary key auto_increment,
+titulo varchar(255) not null,
+ano_publicacao date,
+idioma varchar(100),
+paginal smallint,
+id_editora int
+);
+
+create table livro_genero(
+id_livro int,
+id_genero int,
+foreign key (id_genero) references genero(id_genero),
+foreign key (id_livro) references livro(id_livro)
+);
+
+create table temas(
+id_tema int primary key auto_increment,
+tema varchar(255)
+);
+
+create table livro_tema(
+id_tema int,
+id_livro int,
+foreign key (id_tema) references temas(id_tema),
+foreign key (id_livro) references livro(id_livro)
+);
+
+create table autor(
+id_autor int primary key auto_increment,
+autor varchar (255),
+nacionalidade varchar(255)
+);
+
+create table livro_autor(
+id_livro int,
+id_autor int,
+foreign key (id_livro) references livro(id_livro),
+foreign key (id_autor) references autor(id_autor)
+);
+
+create table exemplar(
+id_exemplar int primary key auto_increment,
+id_livro int,
+localizacao varchar(255),
+fixo varchar(255),
+conservacao varchar(255),
+foreign key (id_livro) references livro(id_livro)
+);
+
+create table editora(
+id_editora int primary key auto_increment,
+editora varchar(255),
+cnpj smallint,
+endereco varchar(255)
+);
+
+alter table livro
+add foreign key (id_editora) references editora(id_editora);
+
+alter table autor
+add column data_nascimento datetime;
+
+create table usuario(
+id_usuario int primary key auto_increment,
+nome varchar(255),
+endereco varchar(255),
+data_cadastro datetime,
+date_nascimento datetime,
+cpf smallint,
+telefone smallint,
+email varchar(255),
+ativo varchar(15)
+);
+
+create table emprestimo(
+id_emprestimo int primary key auto_increment,
+id_usuario int,
+data_emprestimo datetime,
+data_devolucao datetime,
+id_funcionario int
+);
+
+alter table emprestimo
+add foreign key (id_usuario) references usuario(id_usuario);
+
+create table debito(
+id_debito int primary key auto_increment,
+id_emprestimo int,
+valor float,
+data_pagamento datetime
+);
+
+alter table debito
+add foreign key (id_emprestimo) references emprestimo(id_emprestimo); constraint esta oculto
+
+create table exemp_emprestimo(
+id_exemp_emprestimo int primary key auto_increment,
+id_emprestimo int,
+id_exemplar int,
+foreign key (id_emprestimo) references emprestimo(id_emprestimo),
+foreign key (id_exemplar) references exemplar(id_exemplar)
+);*/
+
+#alter table emprestimo add key(id_funcionario);
+
+#show index from emprestimo;
+
+#alter table emprestimo add column tipo_usuario int;

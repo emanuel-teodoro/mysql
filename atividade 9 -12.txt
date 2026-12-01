@@ -1,0 +1,131 @@
+ATIVIDADE 9
+
+QUESTÃO 1
+/*select cidade from cidade where pais_id in (select pais_id from pais where pais in ('Turkey','Ukraine'));*/
+
+/*select * from cidade inner join pais on cidade.cidade_id=pais.pais_id*/
+
+=======================================================
+QUESTÃO 2
+/*select * from cliente where endereco_id in (select endereco_id from endereco where cidade_id in (select cidade_id from cidade where cidade in ('Cam Ranh','Chandrapur','Chapra')));*/
+
+/*select * from cliente inner join endereco on cliente.endereco_id=endereco.endereco_id inner join cidade on endereco.endereco_id=cidade.cidade_id*/
+
+===============================================
+QUESTÃO 3
+/*select * from filme where preco_da_locacao > (select avg(preco_da_locacao) from filme);*/
+
+===================================================================================
+QUESTÃO 4
+/*select filme.*,(select nome from idioma where idioma.idioma_id=filme.idioma_id) as idioma from filme*/
+
+=============================================
+QUESTÃO 5
+/*select funcionario.*,(select gerente_id from loja where loja.loja_id=funcionario.loja_id) as gerente from funcionario*/
+
+========================================================
+QUESTÃO 6
+/*select aluguel.*,(select concat(primeiro_nome, ' ', ultimo_nome) from cliente where cliente.cliente_id=aluguel.aluguel_id) as cliente, (select concat(primeiro_nome, ' ', ultimo_nome) from funcionario where funcionario.funcionario_id=aluguel.aluguel_id) as funcionario from aluguel*/
+
+=====================================================================
+ATIVIDADE 10
+
+/*select * from
+(select duracao_da_locacao,count(*) as total 
+from filme where duracao_da_locacao > 5 
+group by duracao_da_locacao) as res
+where total >= 200*/
+
+/*select duracao_da_locacao, count(*) as total
+from filme
+where duracao_da_locacao > 5
+group by duracao_da_locacao
+having total >=200*/
+
+=====================================================================
+EXERCICIO 11
+
+QUESTÃO 1
+/*select * from cidade where pais_id in (select pais_id from pais where pais in ('Brazil'))*/
+
+====================================================================
+QUESTÃO 2
+/*select * from filme where preco_da_locacao>(select  avg (preco_da_locacao) from filme)*/
+
+=================================================================
+QUESTÃO 3
+/*select * from pagamento where valor >(select max(preco_da_locacao) from filme) order by valor desc limit 15*/
+
+=====================================================================
+QUESTÃO 4
+/*select ator_id,filme_id, (select titulo from filme where filme.filme_id=filme_ator.filme_id) as titulo, 
+(select concat(primeiro_nome, ' ', ultimo_nome) from ator where ator.ator_id=filme_ator.ator_id) as nome_ator
+from filme_ator where ator_id in (select ator_id from ator where concat(primeiro_nome, ' ', ultimo_nome) in ("CHRISTIAN GABLE","ZERO CAGE","KARL BERRY"));*/
+
+========================================================================
+QUESTÃO 5
+/*select data_de_aluguel,aluguel_id,(select (select titulo from filme where filme.filme_id=inventario.filme_id) from inventario where inventario.inventario_id=aluguel.inventario_id) as titulo,
+(select concat(primeiro_nome, ' ',ultimo_nome) from cliente where cliente.cliente_id=aluguel.cliente_id) as cliente,
+(select concat(primeiro_nome, ' ',ultimo_nome) from funcionario where  funcionario.funcionario_id=aluguel.funcionario_id) as funcionario
+from aluguel where cliente_id = (select cliente_id from cliente where primeiro_nome='LISA' and ultimo_nome='ANDERSON') 
+and inventario_id in (select inventario_id from inventario where filme_id in (select filme_id from filme where titulo = 'BULL SHAWSHANK'))*/
+
+=============================================================================
+EXERCICIO 12
+
+PARTE 1
+FORMAT formata um número com separador de milhar e o número de casas decimais que você escolher. O resultado é texto, não número.
+
+LCASE e LOWER fazem a mesma coisa: transformam todas as letras de um texto em minúsculas. LCASE é só um sinônimo de LOWER.
+
+UPPER transforma todas as letras em maiúsculas.
+
+LEFT retorna os primeiros caracteres de um texto, na quantidade que você indicar. RIGHT faz o mesmo, mas a partir do final do texto.
+
+LOCATE e POSITION informam em que posição um trecho aparece dentro de um texto (a contagem começa em 1). Se o trecho não existir, o resultado é 0. Fazem o mesmo trabalho, mudando apenas a sintaxe: LOCATE usa vírgula e POSITION usa a palavra IN.
+
+LPAD e RPAD completam um texto com um caractere de preenchimento até atingir um tamanho definido. LPAD preenche à esquerda e RPAD à direita. Se o texto já for maior que o tamanho pedido, ele é cortado.
+
+REPLACE troca todas as ocorrências de um trecho por outro dentro de um texto. Diferencia maiúsculas de minúsculas e, se o trecho não existir, devolve o texto sem alterações. Usando string vazia como substituto, serve para remover trechos.
+
+SUBSTR extrai uma parte do texto a partir de uma posição, com um tamanho opcional. A contagem começa em 1 e posições negativas contam a partir do final.
+
+STRCMP compara dois textos e retorna 0 se forem iguais, -1 se o primeiro for menor e 1 se for maior.
+
+LENGTH retorna o tamanho do texto em bytes. Com caracteres acentuados o número pode ser maior que a quantidade de letras, e para contar caracteres de verdade usa-se CHAR_LENGTH.
+===================================================
+
+PARTE 2
+
+QUESTÃO 1
+#select replace(email, '@sakilacustomer.org', '@senac.turma.com.br') as email from cliente;
+#select email, replace(email, '@sakilacustomer.org', '@senac.turma.com.br') as email_novo from cliente;
+=================================================================================
+QUESTÃO 2
+select aluguel_id,date_format(data_de_aluguel,'%d/%m/%Y'),
+concat_ws(' ',concat(upper(substr(primeiro_nome,1,1)),lower(substr(primeiro_nome,2))),
+concat(upper(substr(ultimo_nome,1,1)),lower(substr(ultimo_nome,2)))) as Cliente,
+concat(upper(substr(titulo,1,1)),lower(substr(titulo,2))) as titulo,
+substr(titulo,1,locate(' ',titulo)-1) as exemplo ,substr(titulo,locate(' ',titulo)) as separador,
+datediff(data_de_devolucao,data_de_aluguel) as diferenca_data
+from aluguel
+inner join inventario on inventario.inventario_id=aluguel.inventario_id
+inner join filme on filme.filme_id=inventario.filme_id
+inner join cliente on cliente.cliente_id=aluguel.cliente_id
+
+===============================================================================
+QUESTÃO 3
+/*cliente.cliente_id, concat(upper(substr(cliente.primeiro_nome, 1)), lower(substr(cliente.primeiro_nome, 2)), ' ', upper(left(cliente.ultimo_nome, 1)), lower(substr(cliente.ultimo_nome, 2))) as nome_completo, 
+	concat(upper(left(filme.titulo, 1)), lower(substr(filme.titulo, 2))) as titulo,
+    aluguel.aluguel_id, aluguel.data_de_aluguel, filme.filme_id, inventario.filme_id*/
+
+/*select cliente.cliente_id, concat(upper(left(cliente.primeiro_nome, 1)), lower(substr(cliente.primeiro_nome, 2)), ' ', upper(left(cliente.ultimo_nome, 1)), lower(substr(cliente.ultimo_nome, 2))) as nome, 
+	concat(substr(endereco.endereco, locate(' ', endereco.endereco) + 1), ' ', left(endereco.endereco, locate(' ', endereco.endereco) - 1)) as endereco ,
+	endereco.endereco_id, endereco.cidade_id, cidade.cidade, cidade.pais_id, pais.pais
+from cliente
+inner join endereco on cliente.endereco_id = endereco.endereco_id
+inner join cidade on endereco.cidade_id = cidade.cidade_id
+inner join pais on cidade.pais_id = pais.pais_id*/
+
+
+select concat(primeiro_nome, ' ', ultimo_nome) as nome from cliente where cliente_id not in (select cliente_id from aluguel);
